@@ -13,7 +13,7 @@ import { SavedUrlsList } from "./components/SavedUrlsList";
 import { TargetUrlInput } from "./components/TargetUrlInput";
 
 function App() {
-  const { url: currentUrl, tabId, loading: tabLoading } = useCurrentTab();
+  const { tabId } = useCurrentTab();
   const [selectedKeys, setSelectedKeys] = useState<string[]>([]);
   const [targetUrl, setTargetUrl] = useState("");
   const [openInNewTab, setOpenInNewTab] = useState(false);
@@ -85,7 +85,9 @@ function App() {
   return (
     <div className="min-h-[600px] w-[400px] p-4 space-y-4">
       <header className="mb-4">
-        <h1 className="text-xl font-semibold text-primary">Copy-LS</h1>
+        <h1 className="text-xl font-semibold text-primary">
+          LocalStorage Sync
+        </h1>
         <p className="text-xs text-muted-foreground">
           Копирование localStorage между сайтами
         </p>

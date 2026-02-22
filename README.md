@@ -1,52 +1,133 @@
-# React + Vite + CRXJS
+# LocalStorage Sync
 
-This template helps you quickly start developing Chrome extensions with React, TypeScript and Vite. It includes the CRXJS Vite plugin for seamless Chrome extension development.
+**LocalStorage Sync** — расширение для Chrome, которое позволяет копировать данные localStorage между веб-сайтами.
 
-## Features
+## Возможности
 
-- React with TypeScript
-- TypeScript support
-- Vite build tool
-- CRXJS Vite plugin integration
-- Chrome extension manifest configuration
+- ✅ Выбор конкретных ключей localStorage для копирования
+- ✅ Сохранение часто используемых URL в списке
+- ✅ Копирование в один клик
+- ✅ Автоматическое открытие целевой вкладки
+- ✅ Поддержка всех фреймов на странице
+- ✅ TypeScript + React + Vite
 
-## Quick Start
-
-1. Install dependencies:
+## Установка для разработки
 
 ```bash
+# Установка зависимостей
 npm install
-```
 
-2. Start development server:
-
-```bash
+# Запуск в режиме разработки
 npm run dev
-```
 
-3. Open Chrome and navigate to `chrome://extensions/`, enable "Developer mode", and load the unpacked extension from the `dist` directory.
-
-4. Build for production:
-
-```bash
+# Сборка для публикации
 npm run build
 ```
 
-## Project Structure
+### Загрузка в Chrome
 
-- `src/popup/` - Extension popup UI
-- `src/content/` - Content scripts
-- `manifest.config.ts` - Chrome extension manifest configuration
+1. Откройте `chrome://extensions/`
+2. Включите **«Режим разработчика»** (переключатель в правом верхнем углу)
+3. Нажмите **«Загрузить распакованное расширение»**
+4. Выберите папку `dist` из проекта
 
-## Documentation
+## Публикация в Chrome Web Store
 
-- [React Documentation](https://reactjs.org/)
-- [Vite Documentation](https://vitejs.dev/)
-- [CRXJS Documentation](https://crxjs.dev/vite-plugin)
+### 1. Подготовка
 
-## Chrome Extension Development Notes
+Перед публикацией убедитесь, что:
 
-- Use `manifest.config.ts` to configure your extension
-- The CRXJS plugin automatically handles manifest generation
-- Content scripts should be placed in `src/content/`
-- Popup UI should be placed in `src/popup/`
+- [ ] Собрано расширение: `npm run build`
+- [ ] Заполнен `manifest.config.ts` (homepage_url, minimum_chrome_version)
+- [ ] Создан файл `privacy_policy.html`
+- [ ] Подготовлены скриншоты (минимум 1, рекомендуется 3-5)
+- [ ] Подготовлен логотип (128x128 px)
+
+### 2. Публикация в Chrome Web Store
+
+1. Перейдите в [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole)
+2. Создайте новый элемент
+3. Заполните информацию:
+
+| Поле                   | Значение                                                                                                      |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **Название**           | LocalStorage Sync                                                                                             |
+| **Краткое описание**   | Копируйте данные localStorage между веб-сайтами. Быстрый перенос ключей и значений с сохранением в один клик. |
+| **Подробное описание** | См. `moderation-justification.md`                                                                             |
+| **Категория**          | Инструменты разработчика                                                                                      |
+| **Язык**               | Русский                                                                                                       |
+
+4. Загрузите ZIP-архив с расширением:
+
+   ```bash
+   # Создайте ZIP из папки dist
+   cd dist && zip -r ../copy-ls.zip . && cd ..
+   ```
+
+5. Загрузите скриншоты (минимум 1):
+   - Рекомендуемый размер: 1280x800 px или 640x400 px
+   - Формат: PNG или JPEG
+
+6. Укажите политику конфиденциальности:
+   - Разместите `privacy_policy.html` на хостинге (GitHub Pages, Netlify, Vercel)
+   - Укажите URL в поле «Политика конфиденциальности»
+
+### 3. Обоснование разрешений
+
+При публикации укажите обоснование для `<all_urls>`:
+
+> Расширение предназначено для копирования localStorage данных между любыми веб-сайтами по выбору пользователя. Поскольку невозможно заранее определить список доменов (разработчики работают с локальными, тестовыми и продакшен средами), требуется доступ ко всем URL. Расширение не отслеживает активность и не передаёт данные на внешние серверы.
+
+См. полный текст в `moderation-justification.md`.
+
+### 4. Проверка перед публикацией
+
+- [ ] Расширение работает корректно
+- [ ] Все кнопки и функции работают
+- [ ] Нет ошибок в консоли
+- [ ] Политика конфиденциальности доступна по URL
+- [ ] Скриншоты показывают интерфейс расширения
+- [ ] Описание на английском языке (для международной аудитории)
+
+## Структура проекта
+
+```
+├── public/
+│   ├── logo.png              # Иконка расширения
+│   └── privacy_policy.html   # Политика конфиденциальности
+├── src/
+│   ├── background/           # Service worker
+│   ├── content/              # Content scripts
+│   ├── popup/                # UI расширения
+│   ├── lib/                  # Общие утилиты
+│   └── components/           # React компоненты
+├── manifest.config.ts        # Конфигурация манифеста
+└── vite.config.ts            # Конфигурация Vite
+```
+
+## Разрешения
+
+| Разрешение   | Назначение                           |
+| ------------ | ------------------------------------ |
+| `storage`    | Временное хранение копируемых данных |
+| `tabs`       | Работа с вкладками браузера          |
+| `scripting`  | Внедрение скриптов на страницы       |
+| `activeTab`  | Доступ к активной вкладке            |
+| `<all_urls>` | Работа с любыми веб-сайтами          |
+
+## Технологии
+
+- **React 19** — UI библиотека
+- **TypeScript** — типизация
+- **Vite** — сборка
+- **CRXJS** — плагин для разработки расширений
+- **Tailwind CSS 4** — стилизация
+- **shadcn/ui** — компоненты интерфейса
+
+## Лицензия
+
+MIT
+
+## Поддержка
+
+По вопросам и предложениям обращайтесь через [GitHub Issues](https://github.com/your-username/copy-ls/issues).
